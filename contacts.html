@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cha Portfolio - Contact</title>
+    <link rel="stylesheet" href="contacts.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" 
+    integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.4/font/bootstrap-icons.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body>
+  <div class="hero-header">
+    <div class="wrapper">
+      <!-- for nav -->
+      <header>
+        <div class="logo">
+          <div class="logo-text">Cha's Portfolio</div>
+        </div>
+        <nav>
+          <div class="togglebtn" aria-label="Toggle navigation" role="button" tabindex="0">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <ul class="navlinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="aboutme.html">About Me</a></li>
+            <li><a href="projects.html">Projects Gallery</a></li>
+            <li><a href="techniques.html">Techniques</a></li>
+            <li><a href="achievements.html">Achievements</a></li>
+            <li class="dropdown">
+              <a href="#" class="dropbtn" aria-haspopup="true" aria-expanded="false">More ▾</a>
+              <ul class="dropdown-content" aria-label="submenu">
+                <li><a href="inspirations.html">Inspiration</a></li>
+                <li><a href="extra.html">Xtras</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="contacts.html" class="active">Contacts</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+<section class="contact py-5" id="contact">
+  <div class="heading text-center mb-5">
+    <small>Get in Touch</small>
+    <h3>Any Questions? Feel Free to Contact</h3>
+  </div>
+
+  <div class="container">
+    <div class="row align-items-start justify-content-center">
+      
+
+      <div class="col-md-5 col-12 contact-details mb-4 mb-md-0" data-aos="slide-right">
+        <div class="d-flex align-items-center mb-3">
+          <i class="bi bi-geo-alt-fill me-3" style="font-size: 1.5rem;"></i>
+          <p class="mb-0">2606 I Juan Luna, Gagalangin, Tondo, Manila.</p>
+        </div>
+        <div class="d-flex align-items-center mb-3">
+          <i class="bi bi-telephone-fill me-3" style="font-size: 1.5rem;"></i>
+          <p class="mb-0">+63 9815097550</p>
+        </div>
+        <div class="d-flex align-items-center mb-3">
+          <i class="bi bi-send-fill me-3" style="font-size: 1.5rem;"></i>
+          <p class="mb-0"><a href="https://mail.google.com/mail/u/0/#inbox?compose=GTvVlcRwPxWkjrfKDKmLmGkhGkShWKQDnLMKsFHrpdhbhFbggNNBQqcvnpZTwRHMpfZwtHdKcSnNr" class="email">cbinalagay30@gmail.com</a></p>
+        </div>
+        <div class="d-flex align-items-center mb-3">
+          <i class="bi bi-globe-americas me-3" style="font-size: 1.5rem;"></i>
+          <a href="https://www.facebook.com/evrchae" class="mb-0">Chastine Binalagay</a>
+        </div>
+      </div>
+
+      <div class="col-md-5 col-12" data-aos="slide-left">
+        <form class="contact-form" id="contactForm">
+          <div class="mb-3">
+            <input type="text" class="form-control" id="name" name="name" placeholder="Name" />
+            <div class="error-message" id="nameError">Please enter your name</div>
+          </div>
+          <div class="mb-3">
+            <input type="email" class="form-control" id="email" name="email" placeholder="E-mail" />
+            <div class="error-message" id="emailError">Please enter a valid email address</div>
+          </div>
+          <div class="mb-3">
+            <input type="tel" class="form-control" id="mobile" name="mobile" placeholder="Mobile No." />
+            <div class="error-message" id="mobileError">Please enter your mobile number</div>
+          </div>
+          <div class="mb-3">
+            <textarea class="form-control" id="message" name="message" placeholder="Message" rows="5"></textarea>
+            <div class="error-message" id="messageError">Please enter your message</div>
+          </div>
+          <button type="submit" class="c-btn h-btn mt-3 py-3 px-5 rounded-pill">
+            Submit
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<div id="successModal" class="success-modal">
+  <div class="success-modal-content">
+    <h4><i class="bi bi-check-circle-fill"></i> Message Sent!</h4>
+    <p>Thank you for reaching out! Your message has been recorded successfully. I'll get back to you soon.</p>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+        </div>
+     </div>
+
+        <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+        
+        <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+      crossorigin="anonymous"></script>
+
+    <!-- AOS library javascript link  -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      // initializing AOS library
+      AOS.init({
+        duration: 1000,
+        offset: 50,
+      });
+    </script>
+
+    <script>
+        // nav toggle functionality - FIXED TO MATCH YOUR REFERENCE
+        const togglebtn = document.querySelector(".togglebtn");
+        const navlinks = document.querySelector(".navlinks");
+
+        if (togglebtn && navlinks) {
+            togglebtn.addEventListener("click", () => {
+                togglebtn.classList.toggle("click");
+                navlinks.classList.toggle("open");
+            });
+        }
+
+        // Enable dropdown click in mobile - IMPROVED
+        document.querySelectorAll(".navlinks .dropdown .dropbtn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                if (window.innerWidth <= 930) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Close other dropdowns first
+                    document.querySelectorAll(".navlinks .dropdown").forEach(dropdown => {
+                        if (dropdown !== btn.parentElement) {
+                            dropdown.classList.remove("open");
+                        }
+                    });
+                    
+                    // Toggle current dropdown
+                    btn.parentElement.classList.toggle("open");
+                }
+            });
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".dropdown")) {
+                document.querySelectorAll(".navlinks .dropdown").forEach(dropdown => {
+                    dropdown.classList.remove("open");
+                });
+            }
+        });
+    </script>
+
+    <!-- Contact Form JavaScript -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('contactForm');
+        const formFields = form.querySelectorAll('input, textarea');
+        let formStarted = false;
+
+        // Add event listeners to all form fields
+        formFields.forEach(field => {
+            field.addEventListener('input', function() {
+                // Mark form as started when user types in any field
+                if (!formStarted && this.value.trim() !== '') {
+                    formStarted = true;
+                    makeAllFieldsRequired();
+                }
+                
+                // Clear error styling when user starts typing
+                clearFieldError(this);
+                
+                // Validate all fields if form has been started
+                if (formStarted) {
+                    validateAllFields();
+                }
+            });
+
+            field.addEventListener('blur', function() {
+                // Validate field when user leaves it (if form started)
+                if (formStarted) {
+                    validateField(this);
+                }
+            });
+        });
+
+        // Handle form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // If no field has been touched, don't require validation
+            if (!formStarted) {
+                showModal();
+                resetForm();
+                return;
+            }
+            
+            // Validate all fields before submission
+            const isValid = validateAllFields();
+            
+            if (isValid) {
+                showModal();
+                resetForm();
+            }
+        });
+
+        function makeAllFieldsRequired() {
+            formFields.forEach(field => {
+                field.setAttribute('required', 'true');
+            });
+        }
+
+        function validateField(field) {
+            const value = field.value.trim();
+            const fieldName = field.name;
+            let isValid = true;
+
+            // Clear previous error
+            clearFieldError(field);
+
+            if (!value) {
+                showFieldError(field, `Please enter your ${fieldName}`);
+                isValid = false;
+            } else if (fieldName === 'email' && !isValidEmail(value)) {
+                showFieldError(field, 'Please enter a valid email address');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        function validateAllFields() {
+            let allValid = true;
+            
+            formFields.forEach(field => {
+                if (!validateField(field)) {
+                    allValid = false;
+                }
+            });
+            
+            return allValid;
+        }
+
+        function showFieldError(field, message) {
+            field.classList.add('error');
+            const errorDiv = document.getElementById(field.name + 'Error');
+            if (errorDiv) {
+                errorDiv.textContent = message;
+                errorDiv.style.display = 'block';
+            }
+        }
+
+        function clearFieldError(field) {
+            field.classList.remove('error');
+            const errorDiv = document.getElementById(field.name + 'Error');
+            if (errorDiv) {
+                errorDiv.style.display = 'none';
+            }
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function showModal() {
+            document.getElementById('successModal').style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function resetForm() {
+            form.reset();
+            formStarted = false;
+            
+            // Remove required attributes and clear errors
+            formFields.forEach(field => {
+                field.removeAttribute('required');
+                clearFieldError(field);
+            });
+        }
+
+        // Make closeModal function global so it can be called from onclick
+        window.closeModal = function() {
+            document.getElementById('successModal').style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        };
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('successModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        };
+    });
+    </script>
+  </body>
+</html>

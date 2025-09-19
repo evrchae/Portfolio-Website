@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cha Portfolio - CV</title>
+    <link rel="stylesheet" href="cv.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+</head>
+<body>
+  <div class="hero-header">
+    <div class="wrapper">
+      <!-- for nav -->
+      <header>
+        <div class="logo">
+          <div class="logo-text">Cha's Portfolio - CV</div>
+        </div>
+        <nav>
+          <div class="togglebtn" aria-label="Toggle navigation" role="button" tabindex="0">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <ul class="navlinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="aboutme.html">About Me</a></li>
+            <li><a href="projects.html">Projects Gallery</a></li>
+            <li><a href="techniques.html">Techniques</a></li>
+            <li><a href="achievements.html">Achievements</a></li>
+            <li class="dropdown">
+              <a href="#" class="dropbtn" aria-haspopup="true" aria-expanded="false">More ▾</a>
+              <ul class="dropdown-content" aria-label="submenu">
+                <li><a href="inspirations.html">Inspiration</a></li>
+                <li><a href="extra.html">Xtras</a></li>
+                <li><a href="cv.html" class="active">CV</a></li>
+                <li><a href="contacts.html">Contacts</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+            <!-- CV Section -->
+            <section class="cv-section">
+                <div class="cv-container">
+                    <h2 class="section-title">Curriculum Vitae</h2>
+                    <p class="section-subtitle">
+                        <i class="fas fa-file-pdf"></i>
+                        Download or view my professional CV document
+                    </p>
+
+
+                    <div class="download-wrapper">
+                        <div class="download-grid">
+                            <div class="download-card" role="region" aria-label="Direct PDF Download">
+                                <div class="card-icon">
+                                    <i class="fas fa-download"></i>
+                                </div>
+                                <div class="card-content">
+                                    <h3>Direct Download</h3>
+                                </div>
+                                <button id="downloadBtn" class="download-btn" aria-label="Download PDF file">
+                                    <i class="fas fa-download"></i>
+                                    <span>Download PDF</span>
+                                </button>
+                            </div>
+
+
+                            <div class="download-card" role="region" aria-label="View PDF Online">
+                                <div class="card-icon">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </div>
+                                <div class="card-content">
+                                    <h3>View Online</h3>
+                                </div>
+                                <button id="redirectBtn" class="download-btn secondary" aria-label="Open PDF in new tab">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    <span>View PDF</span>
+                                </button>
+                            </div>
+                        </div>
+
+
+                    <div id="resultMessage" class="status-message" role="alert" aria-live="polite"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // Navigation toggle functionality
+        var togglebtn = document.querySelector(".togglebtn");
+        var nav = document.querySelector(".navlinks");
+
+        togglebtn.addEventListener("click", function(){
+            this.classList.toggle("click");
+            nav.classList.toggle("open");
+        });
+
+        // CV Download functionality
+        (function () {
+            const downloadBtn = document.getElementById('downloadBtn');
+            const redirectBtn = document.getElementById('redirectBtn');
+            const resultMessage = document.getElementById('resultMessage');
+
+            // Replace with your actual PDF URL
+            const pdfUrl = 'https://pdflink.to/143/';
+
+            function showMessage(text, isError = false) {
+                resultMessage.textContent = text;
+                resultMessage.style.display = 'block';
+                resultMessage.className = `status-message ${isError ? 'error' : 'success'}`;
+                
+                clearTimeout(resultMessage._timeout);
+                resultMessage._timeout = setTimeout(() => {
+                    resultMessage.style.display = 'none';
+                }, 4000);
+            }
+
+            downloadBtn.addEventListener('click', () => {
+                try {
+                    // Add loading state
+                    downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Downloading...</span>';
+                    downloadBtn.disabled = true;
+
+                    const a = document.createElement('a');
+                    a.href = pdfUrl;
+                    a.download = 'Cha_CV.pdf';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    
+                    showMessage('✓ Download started successfully!');
+                    
+                    // Reset button after delay
+                    setTimeout(() => {
+                        downloadBtn.innerHTML = '<i class="fas fa-download"></i><span>Download PDF</span>';
+                        downloadBtn.disabled = false;
+                    }, 2000);
+                } catch (err) {
+                    showMessage('✗ Error initiating download: ' + err.message, true);
+                    downloadBtn.innerHTML = '<i class="fas fa-download"></i><span>Download PDF</span>';
+                    downloadBtn.disabled = false;
+                }
+            });
+
+            redirectBtn.addEventListener('click', () => {
+                try {
+                    // Add loading state
+                    redirectBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Opening...</span>';
+                    redirectBtn.disabled = true;
+
+                    window.open(pdfUrl, '_blank', 'noopener,noreferrer');
+                    showMessage('✓ Opening PDF in new tab...');
+                    
+                    // Reset button after delay
+                    setTimeout(() => {
+                        redirectBtn.innerHTML = '<i class="fas fa-external-link-alt"></i><span>View PDF</span>';
+                        redirectBtn.disabled = false;
+                    }, 2000);
+                } catch (err) {
+                    showMessage('✗ Error opening PDF: ' + err.message, true);
+                    redirectBtn.innerHTML = '<i class="fas fa-external-link-alt"></i><span>View PDF</span>';
+                    redirectBtn.disabled = false;
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cha Portfolio - Home</title>
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" />
+</head>
+<body>
+  <div class="hero-header">
+    <div class="wrapper">
+      <!-- for nav -->
+      <header>
+        <div class="logo">
+          <div class="logo-text">Cha's Portfolio</div>
+        </div>
+        <nav>
+          <div class="togglebtn" aria-label="Toggle navigation" role="button" tabindex="0">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <ul class="navlinks">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="aboutme.html">About Me</a></li>
+            <li><a href="projects.html">Projects Gallery</a></li>
+            <li><a href="techniques.html">Techniques</a></li>
+            <li><a href="achievements.html">Achievements</a></li>
+            <li class="dropdown">
+              <a href="#" class="dropbtn" aria-haspopup="true" aria-expanded="false">More ▾</a>
+              <ul class="dropdown-content" aria-label="submenu">
+                <li><a href="inspirations.html">Inspiration</a></li>
+                <li><a href="extra.html">Xtras</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="contacts.html">Contacts</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+            <!-- main content -->
+            <div class="container">
+                <div class="hero-pic">
+                    <img src="https://i.ibb.co/5hLpnm65/Cha.jpg" alt="Cha" />
+                </div>
+                <div class="hero-text">
+                    <h5>Hi I'm <span class="input">a student</span></h5>
+                    <h1>Chastine Binalagay</h1>
+                    <p>
+                        An aspiring first year student in BSCS 1-2 who's willing to learn new things about programming,
+                        develop things that are new and pick up more advanced knowledge in programming languages that can
+                        help her in the future.
+                    </p>
+
+                    <div class="btn-group">
+                        <a href="#" class="btn active" id="get-started-btn">Get Started</a>
+                        <a href="contacts.html" class="btn">Contact</a>
+                    </div>
+
+                    <div class="social" aria-label="Social media links">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" aria-label="Google"><i class="fa-brands fa-google"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.10/typed.min.js"></script>
+    <script>
+        // nav toggle functionality
+        const togglebtn = document.querySelector(".togglebtn");
+        const nav = document.querySelector(".navlinks");
+
+        togglebtn.addEventListener("click", () => {
+            togglebtn.classList.toggle("click");
+            nav.classList.toggle("open");
+        });
+
+        // Typing animation
+        const typed = new Typed(".input", {
+            strings: ["a student", "a friend", "a daughter", "and a Future Programmer!"],
+            typeSpeed: 70,
+            backSpeed: 50,
+            loop: true,
+        });
+
+        // Alert for Get Started button
+        const getStartedBtn = document.getElementById("get-started-btn");
+        getStartedBtn.addEventListener("click", (event) => {
+            event.preventDefault();
+            alert("Select any page in navigation to get started.");
+        });
+
+        // Alert for social icons
+        document.querySelectorAll(".social a").forEach((icon) => {
+            icon.addEventListener("click", (event) => {
+                event.preventDefault();
+                alert(
+                    "Check out the Contact page for inquiries or if interested with the link to my Socials!"
+                );
+            });
+        });
+    </script>
+</body>
+</html>

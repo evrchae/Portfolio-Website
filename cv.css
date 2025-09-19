@@ -1,0 +1,611 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    overflow-x: hidden;
+    background: #222;
+    color: #fff;
+}
+
+.wrapper {
+    width: 1280px;
+    max-width: 95%;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.hero-header {
+    width: 100%;
+    min-height: 100vh;
+    background: #222;
+}
+
+/* nav part */
+header {
+    height: 70px; 
+    padding: 0 20px; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background: #222;
+    z-index: 1000;
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #a51bef;
+}
+
+.navlinks {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.navlinks li a {
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 8px 0;
+    position: relative;
+    color: #eee;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.navlinks li a:hover,
+.navlinks li a.active {
+    color: #a51bef;
+}
+
+.navlinks li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0%;
+    height: 2px;
+    background: #a51bef;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.navlinks li a:hover::after,
+.navlinks li a.active::after {
+    width: 100%;
+}
+
+/* Dropdown */
+.navlinks li.dropdown {
+    position: relative;
+}
+
+.navlinks li .dropbtn {
+    cursor: pointer;
+}
+
+.navlinks li .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 120%;
+    left: 0;
+    min-width: 170px;
+    background: #222;
+    border-radius: 8px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    z-index: 10;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(165, 27, 239, 0.2);
+}
+
+.navlinks li .dropdown-content li a {
+    padding: 12px 18px;
+    display: block;
+    color: #eee;
+    font-weight: 400;
+}
+
+.navlinks li .dropdown-content li a:hover {
+    background: #a51bef;
+    color: #fff;
+}
+
+/* dropdown hoevr */
+@media (min-width: 931px) {
+    .navlinks li.dropdown:hover .dropdown-content {
+        display: flex;
+    }
+}
+
+/* Mobile toggle button */
+.togglebtn {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    position: relative;
+}
+
+.togglebtn span {
+    width: 100%;
+    height: 3px;
+    background: #a51bef;
+    margin: 3px 0;
+    transition: 0.5s;
+    transform-origin: left;
+}
+
+.click span:first-child {
+    transform: rotate(-45deg);
+}
+.click span:nth-child(2) {
+    opacity: 0;
+}
+.click span:last-child {
+    transform: rotate(45deg);
+    top: -6px;
+    position: relative;
+}
+
+/* Navigation animations */
+@keyframes fadeDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+nav ul li {
+    opacity: 0;
+    animation: fadeDown 0.6s ease forwards;
+}
+
+nav ul li:nth-child(1) { animation-delay: 0.1s; }
+nav ul li:nth-child(2) { animation-delay: 0.2s; }
+nav ul li:nth-child(3) { animation-delay: 0.3s; }
+nav ul li:nth-child(4) { animation-delay: 0.4s; }
+nav ul li:nth-child(5) { animation-delay: 0.5s; }
+nav ul li:nth-child(6) { animation-delay: 0.6s; }
+nav ul li:nth-child(7) { animation-delay: 0.7s; }
+
+
+/* Section Header */
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+    animation: fadeInUp 1s ease-out;
+}
+
+.section-subtitle {
+    color: #a51bef;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.section-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    line-height: 1.2;
+}
+
+.title-underline {
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #a51bef, #ff6b9d, #a51bef);
+    margin: 0 auto;
+    border-radius: 2px;
+    position: relative;
+}
+
+.title-underline::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(90deg, #a51bef, #ff6b9d, #a51bef);
+    border-radius: 4px;
+    z-index: -1;
+    opacity: 0.3;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* main part*/
+.cv-section {
+    min-height: 100vh;
+    padding: 6rem 5%;
+    background: #222;
+    color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.cv-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #fff;
+    background: linear-gradient(45deg, #a51bef, #ff6b9d, #a51bef);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease-in-out infinite;
+    position: relative;
+    text-shadow: 0 0 30px rgba(165, 27, 239, 0.5);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #ddd;
+    margin-bottom: 4rem;
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.section-subtitle i {
+    color: #a51bef;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+
+/* Download Grid */
+.download-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Download Cards */
+.download-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 1px solid rgba(165, 27, 239, 0.15);
+    backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 350px;
+}
+
+.download-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(165, 27, 239, 0.05), rgba(255, 107, 157, 0.05));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 20px;
+}
+
+.download-card:hover::before {
+    opacity: 1;
+}
+
+.download-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: rgba(165, 27, 239, 0.4);
+    box-shadow: 0 15px 40px rgba(165, 27, 239, 0.2);
+}
+
+/* Card Icon */
+.card-icon {
+    font-size: 4rem;
+    color: #a51bef;
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.download-card:hover .card-icon {
+    color: #ff6b9d;
+    transform: scale(1.1) rotate(5deg);
+    text-shadow: 0 0 20px rgba(165, 27, 239, 0.5);
+}
+
+/* Card Content */
+.card-content {
+    flex-grow: 1;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.card-content h3 {
+    color: #fff;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.download-card:hover .card-content h3 {
+    color: #a51bef;
+    text-shadow: 0 0 10px rgba(165, 27, 239, 0.5);
+}
+
+.card-content p {
+    color: #ddd;
+    font-size: 1rem;
+    line-height: 1.7;
+    transition: all 0.3s ease;
+}
+
+.download-card:hover .card-content p {
+    color: #f0f0f0;
+}
+
+/* Download Buttons */
+.download-btn {
+    background: linear-gradient(135deg, #a51bef, #8a2be2);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    border: 2px solid transparent;
+}
+
+.download-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.download-btn:hover::before {
+    left: 100%;
+}
+
+.download-btn:hover {
+    background: linear-gradient(135deg, #c770f0, #a51bef);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(165, 27, 239, 0.4);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.download-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.download-btn.secondary {
+    background: linear-gradient(135deg, rgba(165, 27, 239, 0.3), rgba(255, 107, 157, 0.3));
+    border: 2px solid rgba(165, 27, 239, 0.5);
+}
+
+.download-btn.secondary:hover {
+    background: linear-gradient(135deg, rgba(165, 27, 239, 0.5), rgba(255, 107, 157, 0.5));
+    border-color: #a51bef;
+}
+
+.download-btn i {
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.download-btn:hover i {
+    transform: scale(1.1);
+}
+
+
+/* Status Message */
+.status-message {
+    margin-top: 2rem;
+    padding: 1rem 2rem;
+    border-radius: 15px;
+    font-weight: 600;
+    text-align: center;
+    display: none;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 2;
+}
+
+.status-message.success {
+    background: rgba(74, 222, 128, 0.15);
+    border: 1px solid rgba(74, 222, 128, 0.5);
+    color: #4ade80;
+}
+
+.status-message.error {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    color: #ef4444;
+}
+
+@media (max-width: 1200px) {
+    .cv-section {
+        padding: 5rem 4%;
+    }
+    
+    .section-title {
+        font-size: 2.5rem;
+    }
+    
+    .download-wrapper {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .cv-section {
+        min-height: auto;
+        padding: 4rem 3%;
+    }
+    
+    .section-title {
+        font-size: 2.2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .section-subtitle {
+        font-size: 1rem;
+        margin-bottom: 3rem;
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+    
+    .download-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+    
+    .download-card {
+        min-height: 300px;
+        padding: 2rem;
+    }
+    
+    .card-icon {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .card-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+
+@media (max-width: 600px) {
+    .cv-section {
+        padding: 3rem 2%;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .download-wrapper {
+        padding: 1.5rem;
+    }
+    
+    .download-card {
+        min-height: 280px;
+        padding: 1.5rem;
+    }
+    
+    .card-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .card-content h3 {
+        font-size: 1.3rem;
+    }
+    
+    .card-content p {
+        font-size: 0.9rem;
+    }
+    
+    .download-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+
+
+/* Animation for page load */
+@keyframes slideInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.download-wrapper {
+    animation: slideInUp 0.8s ease forwards;
+    animation-delay: 0.3s;
+    opacity: 0;
+}
+
+.download-card {
+    opacity: 0;
+    animation: slideInUp 0.6s ease forwards;
+}
+
+}
+.download-card:nth-child(1) { animation-delay: 0.5s; }
+.download-card:nth-child(2) { animation-delay: 0.7s; }
+}

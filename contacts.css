@@ -1,0 +1,474 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    overflow-x: hidden;
+    background: #222;
+    color: #fff;
+}
+
+.wrapper {
+    width: 1280px;
+    max-width: 95%;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.hero-header {
+    width: 100%;
+    min-height: 100vh;
+    background: #222;
+}
+
+/* nav part */
+header {
+    height: 70px; 
+    padding: 0 20px; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background: #222;
+    z-index: 1000;
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #a51bef;
+}
+
+.navlinks {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.navlinks li a {
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 8px 0;
+    position: relative;
+    color: #eee;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.navlinks li a:hover,
+.navlinks li a.active {
+    color: #a51bef;
+}
+
+.navlinks li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0%;
+    height: 2px;
+    background: #a51bef;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.navlinks li a:hover::after,
+.navlinks li a.active::after {
+    width: 100%;
+}
+
+/* Dropdown */
+.navlinks li.dropdown {
+    position: relative;
+}
+
+.navlinks li .dropbtn {
+    cursor: pointer;
+}
+
+.navlinks li .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 120%;
+    left: 0;
+    min-width: 170px;
+    background: #222;
+    border-radius: 8px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    z-index: 10;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(165, 27, 239, 0.2);
+}
+
+.navlinks li .dropdown-content li a {
+    padding: 12px 18px;
+    display: block;
+    color: #eee;
+    font-weight: 400;
+}
+
+.navlinks li .dropdown-content li a:hover {
+    background: #a51bef;
+    color: #fff;
+}
+
+/* dropdown hover */
+@media (min-width: 931px) {
+    .navlinks li.dropdown:hover .dropdown-content {
+        display: flex;
+    }
+}
+
+/* Mobile toggle button */
+.togglebtn {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    position: relative;
+}
+
+.togglebtn span {
+    width: 100%;
+    height: 3px;
+    background: #a51bef;
+    margin: 3px 0;
+    transition: 0.5s;
+    transform-origin: left;
+}
+
+.click span:first-child {
+    transform: rotate(-45deg);
+}
+.click span:nth-child(2) {
+    opacity: 0;
+}
+.click span:last-child {
+    transform: rotate(45deg);
+    top: -6px;
+    position: relative;
+}
+
+@media (max-width: 930px) {
+    .togglebtn {
+        display: flex;
+    }
+
+    .navlinks {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: #222;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 50px;
+        transition: right 0.3s ease-in-out;
+        gap: 0;
+    }
+
+    .navlinks.open {
+        right: 0;
+    }
+
+    .navlinks li {
+        width: 100%;
+        text-align: center;
+        margin: 15px 0;
+    }
+
+    .navlinks li a {
+        display: block;
+        padding: 15px;
+        font-size: 1.1rem;
+    }
+
+    /* Mobile dropdown styles */
+    .navlinks li.dropdown .dropdown-content {
+        position: static;
+        display: none;
+        width: 100%;
+        background: #1a1a1a;
+        box-shadow: none;
+        border-radius: 0;
+        border: none;
+        margin-top: 10px;
+    }
+
+    .navlinks li.dropdown.open .dropdown-content {
+        display: flex;
+    }
+
+    .navlinks li .dropdown-content li a {
+        padding: 12px 20px;
+        font-size: 1rem;
+        background: #1a1a1a;
+    }
+
+    .navlinks li .dropdown-content li a:hover {
+        background: #a51bef;
+    }
+}
+
+/* Navigation animations */
+@keyframes fadeDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+nav ul li {
+    opacity: 0;
+    animation: fadeDown 0.6s ease forwards;
+}
+
+nav ul li:nth-child(1) { animation-delay: 0.1s; }
+nav ul li:nth-child(2) { animation-delay: 0.2s; }
+nav ul li:nth-child(3) { animation-delay: 0.3s; }
+nav ul li:nth-child(4) { animation-delay: 0.4s; }
+nav ul li:nth-child(5) { animation-delay: 0.5s; }
+nav ul li:nth-child(6) { animation-delay: 0.6s; }
+nav ul li:nth-child(7) { animation-delay: 0.7s; }
+
+nav ul li a {
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #a51bef;
+    transform: translateY(-3px);
+}
+
+.title-underline {
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #a51bef, #ff6b9d, #a51bef);
+    margin: 0 auto;
+    border-radius: 2px;
+    position: relative;
+}
+
+.title-underline::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(90deg, #a51bef, #ff6b9d, #a51bef);
+    border-radius: 4px;
+    z-index: -1;
+    opacity: 0.3;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* main aprt */
+.contact {
+  background: #222;
+  color: #eee;
+  padding: 6rem 3rem;
+}
+
+.contact .heading small {
+  color: #a51bef;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+.contact .heading h3 {
+  color: #fff;
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+}
+
+.contact-details p,
+.contact-details a {
+  color: #ddd;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.contact-details i {
+  color: #a51bef;
+  font-size: 1.4rem;
+  margin-right: 10px;
+}
+
+.contact-details a {
+  color: #ff6b9d;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.contact-details a:hover {
+  color: #a51bef;
+  text-shadow: 0 0 10px rgba(165, 27, 239, 0.5);
+}
+
+.contact .row {
+  gap: 2rem;
+}
+
+
+.contact-form .form-control {
+  background: #2a2a2a;
+  border: 1px solid rgba(165, 27, 239, 0.5);
+  color: #eee;
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.contact-form .form-control::placeholder {
+  color: #bbb;
+}
+
+.contact-form .form-control:focus {
+  border-color: #a51bef;
+  box-shadow: 0 0 10px rgba(165, 27, 239, 0.7);
+  background: #333333;
+  outline: none;
+}
+
+
+.contact-form .c-btn {
+  background: linear-gradient(135deg, #a51bef, #ff6b9d);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 14px 40px;
+  margin-top: 10px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.contact-form .c-btn:hover {
+  background: linear-gradient(135deg, #7a15b5, #e55a8a);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(165, 27, 239, 0.4);
+}
+
+
+/* Error state for form validation */
+.contact-form .form-control.error {
+  border-color: #ff4757 !important;
+  background: rgba(255, 71, 87, 0.1) !important;
+}
+
+.error-message {
+  color: #ff4757;
+  font-size: 0.85rem;
+  margin-top: 5px;
+  display: none;
+}
+
+.contact-form .c-btn:disabled {
+  background: #666 !important;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+
+.success-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+}
+
+.success-modal-content {
+  background-color: #2a2a2a;
+  margin: 15% auto;
+  padding: 30px;
+  border: 2px solid #a51bef;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  color: #fff;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.success-modal h4 {
+  color: #a51bef;
+  margin-bottom: 15px;
+}
+
+.success-modal h4 i {
+  color: #ff6b9d;
+  margin-right: 10px;
+}
+
+.success-modal p {
+  margin-bottom: 20px;
+  color: #ddd;
+}
+
+.success-modal button {
+  background: linear-gradient(135deg, #a51bef, #ff6b9d);
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.success-modal button:hover {
+  background: linear-gradient(135deg, #7a15b5, #e55a8a);
+  transform: translateY(-2px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .contact {
+    padding: 4rem 1.5rem;
+  }
+  
+  .contact .heading h3 {
+    font-size: 1.8rem;
+  }
+  
+  .contact-form .form-control {
+    padding: 12px 14px;
+  }
+  
+  .contact-form .c-btn {
+    padding: 12px 30px;
+    font-size: 1rem;
+  }
+}

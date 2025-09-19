@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cha Portfolio - Leadership Journey</title>
+  <link rel="stylesheet" href="extra.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+</head>
+<body>
+  <div class="hero-header">
+    <div class="wrapper">
+      <!-- for nav -->
+      <header>
+        <div class="logo">
+          <div class="logo-text">Cha's Portfolio</div>
+        </div>
+        <nav>
+          <div class="togglebtn" aria-label="Toggle navigation" role="button" tabindex="0">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <ul class="navlinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="aboutme.html">About Me</a></li>
+            <li><a href="projects.html">Projects Gallery</a></li>
+            <li><a href="techniques.html">Techniques</a></li>
+            <li><a href="achievements.html">Achievements</a></li>
+            <li class="dropdown">
+              <a href="#" class="dropbtn" aria-haspopup="true" aria-expanded="false">More ▾</a>
+              <ul class="dropdown-content" aria-label="submenu">
+                <li><a href="inspirations.html">Inspiration</a></li>
+                <li><a href="extra.html" class="active">Xtras</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="contacts.html">Contacts</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </header>
+      <!-- Main Content Section -->
+      <div class="leadership-container">
+        <div class="page-header">
+          <h1>My <span class="highlight-text">Extracurricular</span> Activities</h1>
+          <p class="subtitle">Exploring creativity, research, and innovation through participating and leading extracurricular activities</p>
+        </div>
+
+        <div class="activities-grid">
+          <div class="activity-card">
+            <span class="activity-icon dance">💃</span>
+            <h2>Lead Dancer & Choreographer</h2>
+            <ul class="achievement-list">
+              <li>75th and 76th Foundation Day school performances</li>
+              <li>Cultural Dance Competition</li>
+              <li>Math Jingle Project 
+                <br>
+            <small><i>Choreographer & Song Lyrics Producer</i></small></li>
+              <li>Cheerleading/Hip Hop Project Dances</li>
+            </ul>
+          </div>
+
+          <div class="activity-card">
+            <span class="activity-icon research">🔬</span>
+            <h2>Research Leader</h2>
+            <ul class="achievement-list">
+              <li>Pananaliksik sa larangan ng lengguwaheng Filipino</li>
+              <li>Research in Daily Life 1, 2 and 3</li>
+              <li>Inquiries, Investigations, and Immersion</li>
+              <li>Game Research for prototype development</li>
+              <li>Entrepreneurship product proposals</li>
+            </ul>
+          </div>
+
+          <div class="activity-card">
+            <span class="activity-icon theatre">🎭</span>
+            <h2>Theatre & Performance</h2>
+            <ul class="achievement-list">
+              <li>School Film Director</li>
+              <li>Speech Choir contest actress</li>
+              <li>21st Century film competition writer</li>
+            </ul>
+          </div>
+
+          <div class="activity-card">
+            <span class="activity-icon gamedev">🎮</span>
+            <h2>Game Development Leader</h2>
+            <ul class="achievement-list">
+              <li>Game concept creation and proposal</li>
+              <li>Leading development team initiatives</li>
+              <li>Computer Programming project leadership</li>
+            </ul>
+          </div>
+
+          <div class="activity-card">
+            <span class="activity-icon leadership">👥</span>
+            <h2>Leadership & Community</h2>
+            <ul class="achievement-list">
+              <li>Peer Circle Society organization member (Year 12)</li>
+              <li>Org's Chief Editor</li>
+              <li>Event and Activity initiatives</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="stats-section">
+          <h2>My Impact at a Glance</h2>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-number">5</span>
+              <div class="stat-label">Leadership Areas</div>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">15+</span>
+              <div class="stat-label">Projects Led</div>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">3</span>
+              <div class="stat-label">Creative Disciplines</div>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">2</span>
+              <div class="stat-label">Foundation Days</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Add smooth scrolling and interactive effects
+    document.addEventListener('DOMContentLoaded', function() {
+      const cards = document.querySelectorAll('.activity-card');
+      
+      // Stagger card animations
+      cards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.2}s`;
+      });
+
+      // Add hover effects
+      cards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+          this.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+        });
+      });
+
+      // Add click effects to achievement items
+      const achievements = document.querySelectorAll('.achievement-list li');
+      achievements.forEach(item => {
+        item.addEventListener('click', function() {
+          this.style.transform = 'scale(1.05)';
+          setTimeout(() => {
+            this.style.transform = 'scale(1)';
+          }, 200);
+        });
+      });
+
+      // Mobile navigation toggle
+      const toggleBtn = document.querySelector('.togglebtn');
+      const navLinks = document.querySelector('.navlinks');
+      
+      if (toggleBtn && navLinks) {
+        toggleBtn.addEventListener('click', () => {
+          navLinks.classList.toggle('open');
+          toggleBtn.classList.toggle('click');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

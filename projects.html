@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cha Portfolio - Projects Gallery</title>
+    <link rel="stylesheet" href="projects.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+</head>
+<body>
+  <div class="hero-header">
+    <div class="wrapper">
+      <!-- for nav -->
+      <header>
+        <div class="logo">
+          <div class="logo-text">Cha's Portfolio</div>
+        </div>
+        <nav>
+          <div class="togglebtn" aria-label="Toggle navigation" role="button" tabindex="0">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <ul class="navlinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="aboutme.html">About Me</a></li>
+            <li><a href="projects.html" class="active">Projects Gallery</a></li>
+            <li><a href="techniques.html">Techniques</a></li>
+            <li><a href="achievements.html">Achievements</a></li>
+            <li class="dropdown">
+              <a href="#" class="dropbtn" aria-haspopup="true" aria-expanded="false">More ▾</a>
+              <ul class="dropdown-content" aria-label="submenu">
+                <li><a href="inspirations.html">Inspiration</a></li>
+                <li><a href="extra.html">Xtras</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="contacts.html">Contacts</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+            <!-- main part -->
+            <section class="portfolio" id="portfolio">
+                <div class="heading">
+                    <small>Creative Work</small>
+                    <h3>Check My Portfolio</h3>
+                </div>
+
+                <!-- buttons for filters -->
+                <div id="myBtnContainer">
+                    <button class="filter-item active" data-filter="all">All</button>
+                    <button class="filter-item" data-filter="game">Game</button>
+                    <button class="filter-item" data-filter="webapp">Web App</button>
+                    <button class="filter-item" data-filter="website">Website</button>
+                    <button class="filter-item" data-filter="form">Form</button>
+                    <button class="filter-item" data-filter="arts">Arts</button>
+                    <button class="filter-item" data-filter="others">Others</button>
+                </div>
+
+                <!-- layout grid -->
+                <div class="portfolio-body">
+
+                    <div class="post" data-category="game">
+                        <div class="card">
+                            <img src="https://i.ibb.co/WgQKsys/ballgame-jpeg.png" alt="Ball game" />
+                            <div class="card-body">
+                                <h4 class="card-title">Ball Game</h4>
+                                <p>This ball game was made for my ICT class. The ball moves forward and backward when arrow keys are pressed.</p>
+                                <div class="badges">
+                                    <span class="badge">HTML&CSS</span>
+                                    <span class="badge">JavaScript</span>
+                                    <span class="badge">Game</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post" data-category="website">
+                        <div class="card">
+                            <img src="https://i.ibb.co/vv29bfb/exercise-jpeg.png" alt="ODD & EVEN" />
+                            <div class="card-body">
+                                <h4 class="card-title">ODD & EVEN</h4>
+                                <p>This website automatically lists odd and even numbers.</p>
+                                <div class="badges">
+                                    <span class="badge">HTML</span>
+                                    <span class="badge">JavaScript</span>
+                                    <span class="badge">Website</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post" data-category="webapp">
+                        <div class="card">
+                            <img src="https://i.ibb.co/6mhyZQ7/CALCULATOR-jpeg.png" alt="Calculator" />
+                            <div class="card-body">
+                                <h4 class="card-title">Calculator</h4>
+                                <p>A basic calculator built with HTML, CSS, and JavaScript.</p>
+                                <div class="badges">
+                                    <span class="badge">HTML&CSS</span>
+                                    <span class="badge">JavaScript</span>
+                                    <span class="badge">Web App</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="post" data-category="form">
+                        <div class="card">
+                            <img src="https://i.ibb.co/k2Z9F2q9/421384160-1350335846364680-4931121742306414888-n.png" alt="Student Registration Form" />
+                            <div class="card-body">
+                                <h4 class="card-title">Student Registration Form</h4>
+                                <p>A simple student form with functionality and working buttons.</p>
+                                <div class="badges">
+                                    <span class="badge">HTML&CSS</span>
+                                    <span class="badge">JavaScript</span>
+                                    <span class="badge">Form</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="post" data-category="website">
+                        <div class="card">
+                            <img src="https://i.ibb.co/4n3P7WmD/b9d9ebd6-8ff9-4669-a71e-645c9a0106b5.jpg" alt="School Searching Website" />
+                            <div class="card-body">
+                                <h4 class="card-title">School Searching Website</h4>
+                                <p>Informative webpage recommending schools for students. Unfortunately, the CSS was lost.</p>
+                                <div class="badges">
+                                    <span class="badge">HTML&CSS</span>
+                                    <span class="badge">Website</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="post" data-category="form">
+                        <div class="card">
+                            <img src="https://i.ibb.co/ggz0WmK/debit-card-form.png" alt="Debit Card Form" />
+                            <div class="card-body">
+                                <h4 class="card-title">Debit Card Form</h4>
+                                <p>A form that simulates how a debit card works when filling out text fields.</p>
+                                <div class="badges">
+                                    <span class="badge">HTML&CSS</span>
+                                    <span class="badge">Form</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="post" data-category="website">
+                        <div class="card">
+                            <img src="https://i.ibb.co/20tGz9fN/2bc859e0-d683-4c85-853c-00adc0f9d7f1.jpg" alt="Flower Test" />
+                            <div class="card-body">
+                                <h4 class="card-title">Flower Test</h4>
+                                <p>This flower project was copied from GitHub to experiment running it in VS Studio.</p>
+                                <div class="badges">
+                                    <span class="badge">HTML&CSS</span>
+                                    <span class="badge">JavaScript</span>
+                                    <span class="badge">Website</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="post" data-category="website">
+                        <div class="card">
+                            <img src="https://i.ibb.co/pjhq2r9J/cbeda039-529a-4012-aaa4-3807bd048a29.jpg" alt="Coffee Business Website" />
+                            <div class="card-body">
+                                <h4 class="card-title">Coffee Business Website</h4>
+                                <p>A project made with my best friend. One of my most complete websites.</p>
+                                <div class="badges">
+                                    <span class="badge">HTML&CSS</span>
+                                    <span class="badge">JavaScript</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="post" data-category="website">
+                        <div class="card">
+                            <img src="https://i.ibb.co/1JR3dM42/deede583-ee75-4469-a3ec-0ac7c3b6f21b.jpg" alt="Pasta Business Website" />
+                            <div class="card-body">
+                                <h4 class="card-title">Pasta Business Website</h4>
+                                <p>A group project made last year for Computer Programming and Animation class.</p>
+                                <div class="badges">
+                                    <span class="badge">HTML&CSS</span>
+                                    <span class="badge">Website</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post" data-category="game">
+                        <div class="card">
+                            <img src="https://i.ibb.co/j96LPcmK/e56b169c-cd6f-47d0-9b32-fa07bd4e9cad.jpg" alt="Word Puzzle Game" />
+                            <div class="card-body">
+                                <h4 class="card-title">Word Puzzle Game</h4>
+                                <p>A word puzzle game inspired by Bookworm, created as a group project.</p>
+                                <div class="badges">
+                                    <span class="badge">HTML&CSS</span>
+                                    <span class="badge">JavaScript</span>
+                                    <span class="badge">Game</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="post" data-category="arts">
+                        <div class="card">
+                            <img src="https://i.ibb.co/p6jCqqq1/476503441-667040642555403-132993017250927730-n-1.jpg" alt="Animation drawing" />
+                            <div class="card-body">
+                                <h4 class="card-title">Character Animation</h4>
+                                <p>A moving original character from my Animation Class.</p>
+                                <div class="badges">
+                                    <span class="badge">Arts</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post" data-category="others">
+                        <div class="card">
+                            <img src="https://i.ibb.co/gLPHLb1M/476495617-1170203321161677-4591169685059824506-n-1.jpg" alt="Promotional Video" />
+                            <div class="card-body">
+                                <h4 class="card-title">Promotional School Video</h4>
+                                <p>A short promotional video that promotes our school and its good qualities.</p>
+                                <div class="badges">
+                                    <span class="badge">Others</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="post" data-category="others">
+                        <div class="card">
+                            <img src="https://i.ibb.co/Y4bY6rLZ/476486060-580134115046458-3123028636253176879-n-1.jpg" alt="Editing" />
+                            <div class="card-body">
+                                <h4 class="card-title">Video Editing</h4>
+                                <p>One of my edited video for my previous organization that is posted in our official school facebook page.</p>
+                                <div class="badges">
+                                    <span class="badge">Others</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+  
+                    <div class="post" data-category="arts">
+                        <div class="card">
+                            <img src="https://i.ibb.co/bjXgSxjs/476489499-4143830642607696-3267607050195951795-n-1.jpg" alt="Digital drawing" />
+                            <div class="card-body">
+                                <h4 class="card-title">Digital Drawing</h4>
+                                <p>My favorite digital art made in our school's computer lab through adobe animate app.</p>
+                                <div class="badges">
+                                    <span class="badge">Arts</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="post" data-category="arts">
+                        <div class="card">
+                            <img src="https://i.ibb.co/1t6dCrhL/476485817-2428210734195425-3609751205066155648-n-1.jpg" alt="Traditional Art" />
+                            <div class="card-body">
+                                <h4 class="card-title">Traditional Art</h4>
+                                <p>This is in fulfillment for my Animation class, i have drawn a manhua panel with stories, dialogue, and characters. I have also drawn the anatomy.</p>
+                                <div class="badges">
+                                    <span class="badge">Arts</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post" data-category="arts">
+                        <div class="card">
+                            <img src="https://i.ibb.co/tTKKkj9v/476489324-1299305437794327-2724829793518291162-n.jpg" alt="Rose Art" />
+                            <div class="card-body">
+                                <h4 class="card-title">Rose Digital Art</h4>
+                                <p>An outcome of the 3 minutes challenge in the class where we're tasked to draw a simple flower.</p>
+                                <div class="badges">
+                                    <span class="badge">Arts</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="post" data-category="arts">
+                        <div class="card">
+                            <img src="https://i.ibb.co/HTYPpp0F/476497406-666126209315121-4238015468679278252-n.jpg" alt="Name" />
+                            <div class="card-body">
+                                <h4 class="card-title">Creative Name Design</h4>
+                                <p>The output i made for our art class last school year. Made with only newspapers, magazine and books.</p>
+                                <div class="badges">
+                                    <span class="badge">Arts</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="post" data-category="arts">
+                        <div class="card">
+                            <img src="https://i.ibb.co/7d607VL3/476486474-983698753365416-8799066845071402710-n.jpg" alt="Worm Drawing" />
+                            <div class="card-body">
+                                <h4 class="card-title">Worm Character Design</h4>
+                                <p>This drawn worm is the one we used in the game we made. Its for collaboration in our Animation and Computer Programming class.</p>
+                                <div class="badges">
+                                    <span class="badge">Arts</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post" data-category="arts">
+                        <div class="card">
+                            <img src="https://i.ibb.co/twK7FrNd/386891750-330867576322796-2055820250774707941-n.jpg" alt="Snake traditional art" />
+                            <div class="card-body">
+                                <h4 class="card-title">Snake Art (Traditional)</h4>
+                                <p>Its the same drawing earlier that is drawn digitally, this time though on a yellow pad paper.</p>
+                                <div class="badges">
+                                    <span class="badge">Arts</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="post" data-category="others">
+                        <div class="card">
+                            <img src="https://i.ibb.co/0R491FpN/FLYER.png" alt="Business Flyer proposal" />
+                            <div class="card-body">
+                                <h4 class="card-title">Business Flyer Proposal</h4>
+                                <p>A Business Flyer proposal that i defended alone during last year's semester.</p>
+                                <div class="badges">
+                                    <span class="badge">Others</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="post" data-category="webapp">
+                        <div class="card">
+                            <img src="https://i.ibb.co/sdCHt08r/Green-White-Aesthetic-Reminder-Popup-Instagram-Story.jpg" alt="Virus Scanner Prototype" />
+                            <div class="card-body">
+                                <h4 class="card-title">Virus Scanner Prototype</h4>
+                                <p>A prototype of the application we were hoping to create but never had the chance to.</p>
+                                <div class="badges">
+                                    <span class="badge">Web App</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="post" data-category="webapp">
+                        <div class="card">
+                            <img src="https://i.ibb.co/Df5GrW7j/476482352-1317954006079169-4617602000104603325-n.jpg" alt="Phone Application" />
+                            <div class="card-body">
+                                <h4 class="card-title">Phone Application</h4>
+                                <p>A quick test operation in making Phone Application last year for work immersion.</p>
+                                <div class="badges">
+                                    <span class="badge">Web App</span>
+                                    <span class="badge">HTML&CSS</span>
+                                    <span class="badge">JavaScript</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="post" data-category="arts">
+                        <div class="card">
+                            <img src="https://i.ibb.co/N2xczRFZ/30f4d6e7-5fff-4ebe-8e9a-b59193ca8f62.jpg" alt="Digital Poster" />
+                            <div class="card-body">
+                                <h4 class="card-title">Digital Poster Making</h4>
+                                <p>A Digital Poster Making for Buwan ng Wika last school year.</p>
+                                <div class="badges">
+                                    <span class="badge">Arts</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="post" data-category="others">
+                        <div class="card">
+                            <img src="https://i.ibb.co/B2fcHmy3/460563425-916252940529781-2032903771218570557-n.png" alt="Research Paper" />
+                            <div class="card-body">
+                                <h4 class="card-title">Research Paper</h4>
+                                <p>Our successfully made Research Paper that has been defended from year 11 up to 12 and is now published at our School Library.</p>
+                                <div class="badges">
+                                    <span class="badge">Others</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.10/typed.min.js"></script>
+    <script>
+        // Mobile navigation toggle
+        var togglebtn = document.querySelector(".togglebtn");
+        var nav = document.querySelector(".navlinks");
+
+        togglebtn.addEventListener("click", function(){
+            this.classList.toggle("click");
+            nav.classList.toggle("open");
+        });
+
+        // Portfolio filtering
+        const filterButtons = document.querySelectorAll(".filter-item");
+        const posts = document.querySelectorAll(".post");
+
+        filterButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                const filter = button.getAttribute("data-filter");
+
+                // Highlight active button
+                filterButtons.forEach(btn => btn.classList.remove("active"));
+                button.classList.add("active");
+
+                // Filter posts with animation
+                posts.forEach(post => {
+                    const categories = post.getAttribute("data-category").split(" ");
+
+                    if (filter === "all" || categories.includes(filter)) {
+                        post.style.display = "block";
+                        // Trigger reflow for restart animation
+                        void post.offsetWidth; 
+                        post.classList.remove("show");
+                        post.classList.add("show");
+                    } else {
+                        post.style.display = "none";
+                        post.classList.remove("show");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
